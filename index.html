@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新西兰签证指南 | NZ Visa Guide</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+                   "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: #f2f5f3;
+      color: #1a1a2e;
+      line-height: 1.65;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(8, 52, 30, 0.97);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 56px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+    }
+    .nav-logo {
+      color: #fff; font-size: 1.05rem; font-weight: 700;
+      display: flex; align-items: center; gap: 8px; text-decoration: none;
+    }
+    .nav-logo .flag { font-size: 1.35rem; }
+    nav ul { display: flex; list-style: none; gap: 1.4rem; }
+    nav ul li a {
+      color: #a8d5b5; text-decoration: none;
+      font-size: 0.85rem; transition: color 0.2s;
+    }
+    nav ul li a:hover { color: #fff; }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #08341e 0%, #155c38 55%, #0d4a7a 100%);
+      color: #fff; text-align: center;
+      padding: 5.5rem 2rem 4.5rem; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(255,255,255,0.04) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.03) 0%, transparent 50%);
+    }
+    .hero-flag { font-size: 4rem; margin-bottom: 1rem; position: relative; }
+    .hero h1 {
+      font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 800;
+      letter-spacing: 1px; position: relative;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .hero h1 small {
+      display: block; font-size: 0.42em; font-weight: 400;
+      opacity: 0.8; letter-spacing: 4px; margin-top: 0.5rem;
+      text-transform: uppercase;
+    }
+    .hero-sub {
+      margin: 1.3rem auto 0; max-width: 560px;
+      font-size: 1rem; opacity: 0.88; position: relative;
+    }
+    .hero-chips {
+      display: flex; justify-content: center; flex-wrap: wrap;
+      gap: 0.75rem; margin-top: 2rem; position: relative;
+    }
+    .chip {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 50px; padding: 0.3rem 1rem;
+      font-size: 0.82rem; color: #d4ead9;
+    }
+
+    /* ── Section heading ── */
+    .sec-head {
+      text-align: center; padding: 3.5rem 1rem 1.8rem;
+    }
+    .sec-head h2 {
+      font-size: 1.75rem; font-weight: 800; color: #08341e;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .sec-head p { color: #5a6b60; margin-top: 0.4rem; font-size: 0.93rem; }
+
+    /* ── Grid ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.4rem;
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 1.5rem 2rem;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: #fff; border-radius: 16px;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.07);
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.22s, box-shadow 0.22s;
+      border-top: 4px solid var(--c);
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 10px 32px rgba(0,0,0,0.13); }
+
+    .card-head {
+      padding: 1.15rem 1.3rem 0.9rem;
+      display: flex; align-items: flex-start; gap: 0.85rem;
+    }
+    .card-icon {
+      width: 46px; height: 46px; border-radius: 11px;
+      background: var(--cb); display: flex; align-items: center;
+      justify-content: center; font-size: 1.4rem; flex-shrink: 0;
+    }
+    .card-title h3 { font-size: 1.02rem; font-weight: 700; color: #111; }
+    .card-title .en { font-size: 0.76rem; color: #888; margin-top: 2px; }
+
+    .card-body { padding: 0 1.3rem 1.3rem; flex: 1; display: flex; flex-direction: column; gap: 0.8rem; }
+
+    .row { display: flex; align-items: flex-start; gap: 0.45rem; }
+    .lbl {
+      font-size: 0.72rem; font-weight: 600; white-space: nowrap;
+      padding: 2px 7px; border-radius: 4px;
+      background: var(--cb); color: var(--c); margin-top: 1px;
+    }
+    .val { font-size: 0.87rem; color: #333; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; padding-top: 0.6rem; }
+    .tag {
+      font-size: 0.7rem; padding: 2px 8px; border-radius: 20px;
+      background: var(--cb); color: var(--c); font-weight: 500;
+    }
+
+    /* ── Fee/time strip ── */
+    .meta-strip {
+      display: flex; gap: 0; border-top: 1px solid #f0f0f0;
+      margin-top: 0.6rem;
+    }
+    .meta-item {
+      flex: 1; padding: 0.55rem 0.7rem; text-align: center;
+      border-right: 1px solid #f0f0f0;
+    }
+    .meta-item:last-child { border-right: none; }
+    .meta-item .mi-label { font-size: 0.68rem; color: #999; margin-bottom: 2px; }
+    .meta-item .mi-value { font-size: 0.8rem; font-weight: 700; color: var(--c); }
+
+    /* colour themes */
+    .t1  { --c:#1a6b45; --cb:#e6f4ec; }
+    .t2  { --c:#0d5c96; --cb:#e1f0fb; }
+    .t3  { --c:#00695c; --cb:#e0f2f1; }
+    .t4  { --c:#5c35a0; --cb:#f0ebfa; }
+    .t5  { --c:#c2410c; --cb:#fef0e8; }
+    .t6  { --c:#1e3a8a; --cb:#eaedfa; }
+    .t7  { --c:#b45309; --cb:#fef9eb; }
+    .t8  { --c:#9d174d; --cb:#fde8f1; }
+
+    /* ── Comparison table ── */
+    .tbl-wrap {
+      max-width: 1200px; margin: 0 auto 3rem; padding: 0 1.5rem;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%; border-collapse: collapse;
+      background: #fff; border-radius: 14px;
+      overflow: hidden; box-shadow: 0 2px 14px rgba(0,0,0,0.08);
+      font-size: 0.85rem;
+    }
+    thead tr { background: #08341e; color: #fff; }
+    thead th {
+      padding: 0.85rem 1rem; text-align: left;
+      font-weight: 600; white-space: nowrap;
+    }
+    tbody tr { border-bottom: 1px solid #f0f4f2; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:nth-child(even) { background: #f8fbf9; }
+    tbody td { padding: 0.75rem 1rem; vertical-align: middle; }
+    .tbl-name { font-weight: 700; }
+    .tbl-badge {
+      display: inline-block; font-size: 0.7rem; padding: 2px 8px;
+      border-radius: 20px; font-weight: 600;
+    }
+    .badge-tmp { background: #e0f2f1; color: #00695c; }
+    .badge-res { background: #e8eaf6; color: #1e3a8a; }
+    .ok  { color: #15803d; font-weight: 600; }
+    .no  { color: #dc2626; font-weight: 600; }
+    .lim { color: #d97706; font-weight: 600; }
+
+    /* ── Disclaimer ── */
+    .disclaimer {
+      max-width: 900px; margin: 0 auto 1.5rem;
+      padding: 1rem 1.5rem;
+      background: #fffbeb; border: 1px solid #fcd34d;
+      border-radius: 10px; font-size: 0.83rem;
+      color: #78350f; text-align: center; line-height: 1.75;
+    }
+    .disclaimer strong { color: #b45309; }
+
+    /* ── Footer ── */
+    footer {
+      background: #08341e; color: #a8d5b5;
+      text-align: center; padding: 2.5rem 1rem;
+      font-size: 0.87rem;
+    }
+    footer .footer-title { color: #fff; font-size: 1rem; font-weight: 700; }
+    .btn-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.7rem; margin: 1.2rem 0; }
+    .btn {
+      display: inline-block; padding: 0.55rem 1.4rem;
+      background: #fff; color: #08341e;
+      border-radius: 50px; text-decoration: none;
+      font-weight: 700; font-size: 0.85rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn:hover { background: #a8d5b5; }
+    footer small { opacity: 0.55; display: block; margin-top: 0.8rem; }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      nav ul { display: none; }
+      .hero { padding: 3.5rem 1.2rem 3rem; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <a class="nav-logo" href="#">
+    <span class="flag">🥝</span> 新西兰签证指南
+  </a>
+  <ul>
+    <li><a href="#tmp">临时签证</a></li>
+    <li><a href="#res">居民签证</a></li>
+    <li><a href="#compare">对比速查</a></li>
+    <li><a href="#footer">官方链接</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-flag">🇳🇿</div>
+  <h1>新西兰签证指南
+    <small>New Zealand Visa Guide</small>
+  </h1>
+  <p class="hero-sub">涵盖 8 种主流签证，完整收录申请条件、有效期、费用及处理时间，助您轻松规划赴新西兰之旅。</p>
+  <div class="hero-chips">
+    <span class="chip">✈️ 旅游 / 探亲</span>
+    <span class="chip">🎓 留学</span>
+    <span class="chip">💼 工作</span>
+    <span class="chip">🏡 移民定居</span>
+  </div>
+</section>
+
+<!-- ══ TEMP VISAS ══ -->
+<div class="sec-head" id="tmp">
+  <h2>🗓️ 临时签证</h2>
+  <p>适合旅游、留学、工作度假或短期就业</p>
+</div>
+
+<div class="grid">
+
+  <!-- 1 访客 -->
+  <div class="card t1">
+    <div class="card-head">
+      <div class="card-icon">✈️</div>
+      <div class="card-title">
+        <h3>访客签证</h3>
+        <div class="en">Visitor Visa</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">适用人群</span><span class="val">旅游观光、探亲访友、商务考察、短期学习（≤3个月）及短期赛事/演出参与者</span></div>
+      <div class="row"><span class="lbl">有效期</span><span class="val">标准 3—6 个月，最长可达 18 个月；符合条件者可获 5 年多次往返</span></div>
+      <div class="row"><span class="lbl">关键条件</span><span class="val">护照有效期超离境日 3 个月；生活费至少 NZD 4,200；无犯罪记录（停留超 24 个月）；提供回程机票</span></div>
+      <div class="meta-strip">
+        <div class="meta-item"><div class="mi-label">💰 签证费</div><div class="mi-value">NZD 170—400</div></div>
+        <div class="meta-item"><div class="mi-label">⏱ 处理时间</div><div class="mi-value">10—20 工作日</div></div>
+      </div>
+      <div class="tags"><span class="tag">旅游</span><span class="tag">探亲</span><span class="tag">商务</span><span class="tag">多次往返</span></div>
+    </div>
+  </div>
+
+  <!-- 2 学生 -->
+  <div class="card t2">
+    <div class="card-head">
+      <div class="card-icon">🎓</div>
+      <div class="card-title">
+        <h3>学生签证</h3>
+        <div class="en">Student Visa</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">适用人群</span><span class="val">在新西兰认可教育机构就读的全日制学生、交换生、语言课程生、职业培训生</span></div>
+      <div class="row"><span class="lbl">有效期</span><span class="val">与课程等长，最长 4 年；语言课程通常不超过 1 年</span></div>
+      <div class="row"><span class="lbl">关键条件</span><span class="val">正式录取通知书；年生活费 NZD 20,000（≥36 周课程）或每月 NZD 1,667；雅思 5.5—6.5；需购学生健康保险</span></div>
+      <div class="meta-strip">
+        <div class="meta-item"><div class="mi-label">💰 签证费</div><div class="mi-value">NZD 320—500</div></div>
+        <div class="meta-item"><div class="mi-label">⏱ 处理时间</div><div class="mi-value">15—30 工作日</div></div>
+      </div>
+      <div class="tags"><span class="tag">大学</span><span class="tag">语言学校</span><span class="tag">职培</span></div>
+    </div>
+  </div>
+
+  <!-- 3 毕业生工作 -->
+  <div class="card t3">
+    <div class="card-head">
+      <div class="card-icon">🏫</div>
+      <div class="card-title">
+        <h3>毕业生工作签证</h3>
+        <div class="en">Post Study Work Visa</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">适用人群</span><span class="val">在新西兰完成合格学历的国际毕业生，希望留在新西兰积累工作经验</span></div>
+      <div class="row"><span class="lbl">有效期</span><span class="val">学士及以上 3 年；Level 7（非学位）2 年；Level 4—6 学历 1 年</span></div>
+      <div class="row"><span class="lbl">关键条件</span><span class="val">在新西兰完成合格学历（≥30 周）；毕业后 3 个月内申请；雅思 6.0；生活费 NZD 4,200；无犯罪记录</span></div>
+      <div class="meta-strip">
+        <div class="meta-item"><div class="mi-label">💰 签证费</div><div class="mi-value">NZD 400—900</div></div>
+        <div class="meta-item"><div class="mi-label">⏱ 处理时间</div><div class="mi-value">20—60 工作日</div></div>
+      </div>
+      <div class="tags"><span class="tag">毕业生</span><span class="tag">任意雇主</span><span class="tag">PR 跳板</span></div>
+    </div>
+  </div>
+
+  <!-- 4 AEWV -->
+  <div class="card t4">
+    <div class="card-head">
+      <div class="card-icon">💼</div>
+      <div class="card-title">
+        <h3>技能就业工作签证</h3>
+        <div class="en">Accredited Employer Work Visa (AEWV)</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">适用人群</span><span class="val">持新西兰认可雇主全职工作 Offer、薪资达中位数要求的技术人才</span></div>
+      <div class="row"><span class="lbl">有效期</span><span class="val">最长 3 年，可在境内续签；是申请技术移民居民签的重要跳板</span></div>
+      <div class="row"><span class="lbl">关键条件</span><span class="val">认可雇主（Accredited）；全职≥30小时/周、合同≥12个月；时薪约 NZD 29.66（2025年中位数）；ANZSCO 技能等级 1—3 级</span></div>
+      <div class="meta-strip">
+        <div class="meta-item"><div class="mi-label">💰 签证费</div><div class="mi-value">NZD 400—900</div></div>
+        <div class="meta-item"><div class="mi-label">⏱ 处理时间</div><div class="mi-value">20—60 工作日</div></div>
+      </div>
+      <div class="tags"><span class="tag">认可雇主</span><span class="tag">技能职位</span><span class="tag">可续签</span></div>
+    </div>
+  </div>
+
+  <!-- 5 打工度假 -->
+  <div class="card t5">
+    <div class="card-head">
+      <div class="card-icon">🎒</div>
+      <div class="card-title">
+        <h3>打工度假签证</h3>
+        <div class="en">Working Holiday Visa</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">适用人群</span><span class="val">18—30 岁（部分国家至 35 岁）持协议国护照的年轻人；中国大陆每年限 1,000 个名额</span></div>
+      <div class="row"><span class="lbl">有效期</span><span class="val">12 个月（部分国家可延至 23 个月）；同一雇主工作不超过 6 个月</span></div>
+      <div class="row"><span class="lbl">关键条件</span><span class="val">协议国护照、年龄达标；雅思 5.5；资金证明 NZD 4,200；高中以上学历；需在名额开放时抢报</span></div>
+      <div class="meta-strip">
+        <div class="meta-item"><div class="mi-label">💰 签证费</div><div class="mi-value">NZD 170—400</div></div>
+        <div class="meta-item"><div class="mi-label">⏱ 处理时间</div><div class="mi-value">10—20 工作日</div></div>
+      </div>
+      <div class="tags"><span class="tag">年轻人</span><span class="tag">旅游+工作</span><span class="tag">名额限制</span></div>
+    </div>
+  </div>
+
+</div><!-- /grid tmp -->
+
+<!-- ══ RESIDENT VISAS ══ -->
+<div class="sec-head" id="res">
+  <h2>🏡 居民签证</h2>
+  <p>适合计划长期定居新西兰的申请人</p>
+</div>
+
+<div class="grid">
+
+  <!-- 6 技术移民 -->
+  <div class="card t6">
+    <div class="card-head">
+      <div class="card-icon">🌟</div>
+      <div class="card-title">
+        <h3>技术移民居民签证</h3>
+        <div class="en">Skilled Migrant Category Resident Visa</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">适用人群</span><span class="val">拥有新西兰紧缺技能、55 岁以下、英语良好的技术工作者</span></div>
+      <div class="row"><span class="lbl">有效期</span><span class="val">永久居民签证（满居住要求后可申请永久居民身份，旅行条件通常 2 年可续签）</span></div>
+      <div class="row"><span class="lbl">关键条件</span><span class="val">雅思 G 类 6.5（各项≥6.0）；6 分制评分达标——三选一：① 职业注册 3—6 分 ② 本科及以上学历 4—6 分 ③ 年薪达中位数 1.5 倍；需持新西兰技能工作或 Offer</span></div>
+      <div class="meta-strip">
+        <div class="meta-item"><div class="mi-label">💰 签证费</div><div class="mi-value">NZD 4,000—5,000</div></div>
+        <div class="meta-item"><div class="mi-label">⏱ 处理时间</div><div class="mi-value">3—6 个月</div></div>
+      </div>
+      <div class="tags"><span class="tag">居民签</span><span class="tag">积分制</span><span class="tag">技能职位</span></div>
+    </div>
+  </div>
+
+  <!-- 7 绿名单 -->
+  <div class="card t7">
+    <div class="card-head">
+      <div class="card-icon">📋</div>
+      <div class="card-title">
+        <h3>绿名单签证</h3>
+        <div class="en">Green List Visa</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">适用人群</span><span class="val">从事紧缺职业的高技能人才：医护、工程师、软件工程师、教师、建筑等</span></div>
+      <div class="row"><span class="lbl">有效期</span><span class="val">Tier 1（直接居留）：满足条件即申请居民签；Tier 2（工作转居留）：工作满 24 个月后申请</span></div>
+      <div class="row"><span class="lbl">关键条件</span><span class="val">职业列入绿名单并具备相应资质；持认可雇主 Offer；雅思 6.5；55 岁以下；Tier 1 无需积分可直接获 PR</span></div>
+      <div class="meta-strip">
+        <div class="meta-item"><div class="mi-label">💰 签证费</div><div class="mi-value">NZD 4,000—5,000</div></div>
+        <div class="meta-item"><div class="mi-label">⏱ 处理时间</div><div class="mi-value">3—6 个月</div></div>
+      </div>
+      <div class="tags"><span class="tag">Tier 1 直接 PR</span><span class="tag">医护</span><span class="tag">工程</span><span class="tag">IT</span></div>
+    </div>
+  </div>
+
+  <!-- 8 家庭团聚 -->
+  <div class="card t8">
+    <div class="card-head">
+      <div class="card-icon">👨‍👩‍👧</div>
+      <div class="card-title">
+        <h3>家庭团聚居民签证</h3>
+        <div class="en">Family Reunification Resident Visa</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">适用人群</span><span class="val">新西兰公民或永久居民的配偶/伴侣（同居≥12个月）、受抚养子女（24岁以下）、父母</span></div>
+      <div class="row"><span class="lbl">有效期</span><span class="val">永久居民签证（旅行条件通常 2 年可续签）</span></div>
+      <div class="row"><span class="lbl">关键条件</span><span class="val">配偶类：雅思 5.0，提供真实关系证明；父母类：家庭重心在新西兰，子女担保；受抚子女：24岁以下、未婚、经济依赖父母；所有类别需体检及无犯罪记录</span></div>
+      <div class="meta-strip">
+        <div class="meta-item"><div class="mi-label">💰 签证费</div><div class="mi-value">NZD 4,000—5,000</div></div>
+        <div class="meta-item"><div class="mi-label">⏱ 处理时间</div><div class="mi-value">3—6 个月</div></div>
+      </div>
+      <div class="tags"><span class="tag">配偶</span><span class="tag">子女</span><span class="tag">父母</span><span class="tag">担保人</span></div>
+    </div>
+  </div>
+
+</div><!-- /grid res -->
+
+<!-- ══ COMPARISON TABLE ══ -->
+<div class="sec-head" id="compare">
+  <h2>📊 签证对比速查表</h2>
+  <p>一眼看清 8 种签证核心差异</p>
+</div>
+
+<div class="tbl-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>签证类别</th>
+        <th>类型</th>
+        <th>适用人群</th>
+        <th>最长有效期</th>
+        <th>可否工作</th>
+        <th>签证费 (NZD)</th>
+        <th>处理时间</th>
+        <th>核心要求</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="tbl-name" style="color:#1a6b45;">访客签证</td>
+        <td><span class="tbl-badge badge-tmp">临时</span></td>
+        <td>旅游 / 探亲 / 商务</td>
+        <td>18 个月</td>
+        <td class="no">❌ 不可</td>
+        <td>170—400</td>
+        <td>10—20 工作日</td>
+        <td>无犯罪记录、资金证明、回程机票</td>
+      </tr>
+      <tr>
+        <td class="tbl-name" style="color:#0d5c96;">学生签证</td>
+        <td><span class="tbl-badge badge-tmp">临时</span></td>
+        <td>在读学生</td>
+        <td>4 年（与学业同步）</td>
+        <td class="lim">⚠️ 兼职限制</td>
+        <td>320—500</td>
+        <td>15—30 工作日</td>
+        <td>录取通知书、雅思 5.5—6.5、资金证明</td>
+      </tr>
+      <tr>
+        <td class="tbl-name" style="color:#00695c;">毕业生工作签证</td>
+        <td><span class="tbl-badge badge-tmp">临时</span></td>
+        <td>新西兰高校毕业生</td>
+        <td>3 年</td>
+        <td class="ok">✅ 任意雇主</td>
+        <td>400—900</td>
+        <td>20—60 工作日</td>
+        <td>合格学历（≥30 周）、雅思 6.0</td>
+      </tr>
+      <tr>
+        <td class="tbl-name" style="color:#5c35a0;">技能就业工作签证 (AEWV)</td>
+        <td><span class="tbl-badge badge-tmp">临时</span></td>
+        <td>持认可雇主 Offer</td>
+        <td>3 年（可续签）</td>
+        <td class="lim">⚠️ 指定雇主</td>
+        <td>400—900</td>
+        <td>20—60 工作日</td>
+        <td>认可雇主、全职≥30h/周、达薪资中位数</td>
+      </tr>
+      <tr>
+        <td class="tbl-name" style="color:#c2410c;">打工度假签证</td>
+        <td><span class="tbl-badge badge-tmp">临时</span></td>
+        <td>18—35 岁协议国籍</td>
+        <td>12—23 个月</td>
+        <td class="lim">⚠️ 同一雇主≤6个月</td>
+        <td>170—400</td>
+        <td>10—20 工作日</td>
+        <td>协议国护照、年龄达标、雅思 5.5</td>
+      </tr>
+      <tr>
+        <td class="tbl-name" style="color:#1e3a8a;">技术移民居民签证</td>
+        <td><span class="tbl-badge badge-res">居民</span></td>
+        <td>技能工作者</td>
+        <td>永久居民</td>
+        <td class="ok">✅ 无限制</td>
+        <td>4,000—5,000</td>
+        <td>3—6 个月</td>
+        <td>6 分制评分达标、雅思 G 类 6.5、55岁以下</td>
+      </tr>
+      <tr>
+        <td class="tbl-name" style="color:#b45309;">绿名单签证</td>
+        <td><span class="tbl-badge badge-res">居民</span></td>
+        <td>紧缺职业人才</td>
+        <td>永久居民</td>
+        <td class="ok">✅ 无限制</td>
+        <td>4,000—5,000</td>
+        <td>3—6 个月</td>
+        <td>绿名单职业资质、认可雇主 Offer、雅思 6.5</td>
+      </tr>
+      <tr>
+        <td class="tbl-name" style="color:#9d174d;">家庭团聚居民签证</td>
+        <td><span class="tbl-badge badge-res">居民</span></td>
+        <td>公民 / PR 家属</td>
+        <td>永久居民</td>
+        <td class="ok">✅ 无限制</td>
+        <td>4,000—5,000</td>
+        <td>3—6 个月</td>
+        <td>真实家庭关系证明、担保人为 NZ 公民或 PR</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Disclaimer -->
+<div style="padding:0 1.5rem;">
+  <div class="disclaimer">
+    ⚠️ <strong>免责声明：</strong>本页面内容仅供一般参考，不构成移民法律建议。
+    签证政策、费用及处理时间可能随时更新，具体要求请以
+    <strong>新西兰移民局官方网站 immigration.govt.nz</strong> 最新公告为准。
+    复杂签证申请建议咨询持牌移民顾问（Licensed Immigration Adviser）。
+    <br/><br/>
+    📅 资料参考时间：2026 年 4 月 &nbsp;|&nbsp; 来源：immigration.govt.nz 及相关权威机构
+  </div>
+</div>
+
+<!-- Footer -->
+<footer id="footer">
+  <div class="footer-title">🇳🇿 新西兰签证指南 · NZ Visa Guide</div>
+  <div class="btn-row">
+    <a class="btn" href="https://www.immigration.govt.nz" target="_blank" rel="noopener">🔗 移民局官网</a>
+    <a class="btn" href="https://www.immigration.govt.nz/new-zealand-visas/visas" target="_blank" rel="noopener">📋 所有签证类别</a>
+    <a class="btn" href="https://www.immigration.govt.nz/new-zealand-visas/preparing-a-visa-application/green-list" target="_blank" rel="noopener">🌿 绿名单职业</a>
+    <a class="btn" href="https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/tools-and-information/tools/visa-options-finder" target="_blank" rel="noopener">🔍 签证选择工具</a>
+  </div>
+  <small>内容仅供参考 · 2026 年版 · 数据来源：immigration.govt.nz</small>
+</footer>
+
+</body>
+</html>
